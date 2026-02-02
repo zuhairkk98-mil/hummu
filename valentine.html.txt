@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #e63946;
+    }
+
+    .buttons {
+      position: relative;
+      height: 140px;
+      width: 300px;
+      margin: auto;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    #yes {
+      background: #e63946;
+      color: white;
+      left: 20px;
+      bottom: 10px;
+    }
+
+    #yes:hover {
+      transform: scale(1.3);
+    }
+
+    #no {
+      background: #adb5bd;
+      color: #333;
+      right: 20px;
+      bottom: 10px;
+    }
+
+    .message {
+      font-size: 22px;
+      color: #2a9d8f;
+      margin-top: 25px;
+      display: none;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px) scale(1.8);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Humna 💖<br>will you be my valentine for life?</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div class="message" id="message">
+      💘 YAY! Best decision ever 💘
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const buttons = document.querySelector(".buttons");
+
+    let yesScale = 1;
+    let noScale = 1;
+    let heartsInterval;
+
+    // NO button dodges cursor
+    noBtn.addEventListener("mouseenter", () => {
+      const maxX = buttons.clientWidth - noBtn.offsetWidth;
+      const maxY = buttons.clientHeight - noBtn.offsetHeight;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+
+      // YES grows, NO shrinks 😈
+      yesScale += 0.05;
+      noScale -= 0.05;
+
+      yesBtn.style.transform = scale(${yesScale});
+      noBtn.style.transform = scale(${Math.max(noScale, 0.3)});
+    });
+
+    // YES click
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      startHearts();
+    });
+
+    // Floating hearts generator
+    function startHearts() {
+      heartsInterval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "-20px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
